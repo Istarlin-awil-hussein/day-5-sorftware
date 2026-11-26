@@ -1,0 +1,258 @@
+# DAY 5 ASSIGNMENT
+## Technical Writing Practice
+
+**Name:** Istarlin  
+**Course:** Technical Writing  
+**Assignment:** Day 5
+
+---
+
+# EXERCISE A: USER MANUAL PROCEDURE
+
+## Task: Setting Up a GitHub Repository and Making a First Commit
+
+### 1. Introduction
+
+This procedure explains how to create a new GitHub repository and make your first commit. It is designed for beginners who are learning how to use GitHub for managing and storing programming projects.
+
+### 2. Prerequisites
+
+Before starting, ensure that you have:
+
+1. A computer with internet access.
+2. A web browser such as Google Chrome.
+3. A registered GitHub account.
+4. A valid email address linked to your GitHub account.
+5. A basic understanding of files and folders.
+
+### 3. Step-by-Step Instructions
+
+**Step 1: Open GitHub**
+
+- Action: Open your web browser and visit https://github.com.
+- Expected result: The GitHub homepage appears.
+
+**Step 2: Sign in to GitHub**
+
+- Action: Enter your GitHub username and password.
+- Expected result: Your GitHub dashboard appears.
+
+**Step 3: Start creating a repository**
+
+- Action: Click the plus (+) icon and select New repository.
+- Expected result: The repository creation page opens.
+
+**Step 4: Enter the repository name**
+
+- Action: Type `my-first-project` in the repository name field.
+- Expected result: The repository name appears in the field.
+
+**Step 5: Add a description**
+
+- Action: Enter a short description of your project.
+- Expected result: The description appears below the repository name.
+
+**Step 6: Choose repository visibility**
+
+- Action: Select Public as the repository visibility.
+- Expected result: The repository is configured as public.
+
+**Step 7: Initialize the repository**
+
+- Action: Select Add a README file.
+- Expected result: The README option is selected.
+
+**Step 8: Create the repository**
+
+- Action: Click Create repository.
+- Expected result: Your new repository opens on GitHub.
+
+**Step 9: Open the README file**
+
+- Action: Click the README.md file.
+- Expected result: The README file opens.
+
+**Step 10: Edit the README file**
+
+- Action: Click the pencil (Edit) icon.
+- Expected result: The README editor opens.
+
+**Step 11: Add project information**
+
+- Action: Type a short introduction about your project.
+- Expected result: Your project description appears in the editor.
+
+**Step 12: Save your changes**
+
+- Action: Click Commit changes.
+- Expected result: GitHub saves your changes and records a new commit.
+
+### 4. Screenshot Description
+
+**Screenshot 1: GitHub Repository Creation Page**
+
+The screenshot should show:
+- Repository name field.
+- Repository description field.
+- Public and Private options.
+- Add a README file option.
+- Create repository button.
+
+**Screenshot 2: Successful First Commit**
+
+The screenshot should show:
+- The repository name.
+- The README.md file.
+- The commit history showing the first commit.
+
+### 5. Troubleshooting
+
+**Common problem: Repository name already exists or is unavailable.**
+
+Solution:
+- Choose a different repository name.
+- Make sure the name does not contain unsupported characters.
+- Try creating the repository again.
+
+### 6. Conclusion
+
+Creating a GitHub repository is an important skill for computing students. It helps developers organize their projects, save their work, track changes, and collaborate with other developers.
+
+---
+
+# EXERCISE B: API REFERENCE ENTRY
+
+## API Documentation: Create a New Task
+
+### 1. Overview
+
+The Create Task API allows an authenticated user to create a new task in a project management application.
+
+The user can provide a task title, description, assignee, due date, and priority level.
+
+### 2. HTTP Method and Endpoint
+
+**HTTP Method:** POST
+
+**Endpoint Path:**
+
+`/api/v1/projects/{project_id}/tasks`
+
+**Description:**
+
+This endpoint creates a new task inside a specified project and returns the newly created task details.
+
+### 3. Request Parameters
+
+#### A. Path Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| project_id | Integer | Yes | Unique ID of the project where the task will be created. |
+
+#### B. Query Parameters
+
+No query parameters are required for this endpoint.
+
+#### C. Request Body Parameters
+
+| Parameter | Data Type | Required | Description |
+|---|---|---|---|
+| title | String | Yes | Name of the task. |
+| description | String | No | Additional information about the task. |
+| assignee_id | Integer | Yes | ID of the user assigned to the task. |
+| due_date | String (Date) | Yes | Deadline for completing the task, using YYYY-MM-DD format. |
+| priority | String | Yes | Priority level: low, medium, or high. |
+
+### 4. Required Request Headers
+
+| Header | Required | Description |
+|---|---|---|
+| Authorization | Yes | Contains the user's authentication token. |
+| Content-Type | Yes | Specifies that the request body uses JSON. |
+| Accept | No | Indicates that the client expects a JSON response. |
+
+Example:
+
+`Authorization: Bearer YOUR_ACCESS_TOKEN`
+
+`Content-Type: application/json`
+
+`Accept: application/json`
+
+### 5. Example Request Body
+
+```json
+{
+  "title": "Complete project documentation",
+  "description": "Prepare and review the project technical documentation.",
+  "assignee_id": 102,
+  "due_date": "2026-12-15",
+  "priority": "high"
+}
+```
+
+### 6. Successful Response
+
+**HTTP Status Code: 201 Created**
+
+Description: The task has been successfully created.
+
+Example response:
+
+```json
+{
+  "success": true,
+  "message": "Task created successfully",
+  "data": {
+    "id": 501,
+    "project_id": 25,
+    "title": "Complete project documentation",
+    "description": "Prepare and review the project technical documentation.",
+    "assignee_id": 102,
+    "due_date": "2026-12-15",
+    "priority": "high",
+    "status": "pending",
+    "created_at": "2026-11-26T10:30:00Z"
+  }
+}
+```
+
+### 7. Possible HTTP Response Codes
+
+| Status Code | Meaning | Description |
+|---|---|---|
+| 201 | Created | The task was successfully created. |
+| 400 | Bad Request | The request contains invalid or incorrectly formatted data. |
+| 401 | Unauthorized | The user has not provided a valid authentication token. |
+| 403 | Forbidden | The user does not have permission to create tasks in the project. |
+| 404 | Not Found | The specified project or assignee does not exist. |
+| 409 | Conflict | The request conflicts with the current project or task state. |
+| 415 | Unsupported Media Type | The request does not use the supported JSON content type. |
+| 422 | Unprocessable Entity | The submitted values fail validation, such as an invalid priority level. |
+| 429 | Too Many Requests | The user has exceeded the allowed request limit. |
+| 500 | Internal Server Error | An unexpected server error occurred. |
+
+### 8. Example Error Response
+
+**HTTP Status Code: 422 Unprocessable Entity**
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "priority": [
+      "Priority must be low, medium, or high."
+    ]
+  }
+}
+```
+
+### 9. Conclusion
+
+The Create Task API provides a structured way for authenticated users to create tasks in a project management application.
+
+Clear API documentation helps developers understand the endpoint, required parameters, authentication requirements, request formats, and possible responses.
+
+It also reduces errors and makes API integration easier and more reliable.
